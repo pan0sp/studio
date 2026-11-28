@@ -1,3 +1,6 @@
 node_modules/
 tests/.out/
 .wrangler/
+tools/favicons/*.svg
+tools/favicons/*.png
+tools/favicons/*.ico
