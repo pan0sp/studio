@@ -30,6 +30,7 @@ Old addresses answer with a permanent 301 from Cloudflare Redirect Rules on the 
 3. Code that is not ours (a partner's, a student's, a third-party widget) gets its own subdomain, never a path: one origin shares browser storage.
 4. Each tool saves its work under a key that starts with its own name and a version. Existing keys never change.
 5. Each tool's page names its canonical address with `<link rel="canonical">`.
+6. Each tool serves its own tab icons (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`) from one family drawn in `tools/favicons/`.
 
 ## Adding a tool
 
