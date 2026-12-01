@@ -5,6 +5,7 @@ The front door of studio.closetheloop.gr. `README.md` describes the layout, the 
 ## Working with Panos
 
 - Write in Canadian English. No em dashes in prose (UI text, docs, commit messages, replies).
+- Build for the whole screen, not the feature (Panos, Dec 1 2026, after the VSM Details tab grew to seventeen stacked sections: "otherwise we are doing circles"). Before adding a field, section, button or menu item, look at everything already on the panel, dock or menu it joins, in every state it appears in (each element type, nothing selected, phone). Check whether it duplicates or overlaps something there, decide where it belongs in that structure rather than appending it at the end, and say what moves, merges or goes because of it. Put that placement in the proposal and look at a screenshot of the whole surface afterwards. If the surface is already crowded, say so and propose the tidy-up first.
 - Merging to `main` is publishing. Since Nov 27 2026 Panos lets Claude merge its own PRs once checks pass; still ask before Cloudflare dashboard or DNS changes, force-pushes or deleting data.
 - After finishing a task, add a short **Forks** section (at most three one-line items) only when: you chose between approaches that give meaningfully different results (name the discarded one); you assumed something not stated; something contradicted the request's framing; you noticed something worth doing that was out of scope. Otherwise write nothing.
 - Look at screenshots after visual changes (`tests/.out/`).
