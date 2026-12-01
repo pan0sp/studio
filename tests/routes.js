@@ -67,7 +67,7 @@ const MODEL = { async fetch(req) {
   ok(await page.locator('a.tool[href="/model/"]').count() === 1 && await page.locator('a.tool[href="/vsm/"]').count() === 1, 'it links to both tools');
   ok(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ctl-navy').trim() === '#141b38'), 'shared/studio.css loads its tokens');
   ok(await page.evaluate(() => getComputedStyle(document.querySelector('.hero')).backgroundColor === 'rgb(20, 27, 56)'), 'the hero is CTL navy through the shared tokens');
-  ok(/AGPL/.test(await page.locator('footer').innerText()), 'the footer names each tool\'s licence');
+  ok(/Viable System Explorer: code all rights reserved/.test(await page.locator('footer').innerText()), 'the footer names each tool\'s licence');
   await page.screenshot({ path: path.join(OUT, 'home.png'), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(100);
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'home on a phone: no horizontal scroll');

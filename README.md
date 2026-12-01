@@ -10,7 +10,7 @@ Made by Panagiotis Panagiotakopoulos, [Close the Loop](https://closetheloop.gr).
 | --- | --- | --- | --- | --- |
 | `/` | Studio home | `studio` | this one | all rights reserved |
 | `/model/` | Business Model, on the Flourishing Business Canvas | `fbc` | `pan0sp/FBC` (private) | all rights reserved; canvas © Antony Upward, CC BY-ND 4.0, used with permission |
-| `/vsm/` | Viable System Explorer | `vsm` | `pan0sp/VSM` (public) | code AGPL-3.0-or-later, text CC BY-SA 4.0 |
+| `/vsm/` | Viable System Explorer | `vsm` | `pan0sp/VSM` (private until launch) | code all rights reserved (since 1.11.4), text CC BY-SA 4.0 |
 
 Old addresses answer with a permanent 301 from Cloudflare Redirect Rules on the `closetheloop.gr` zone, path and query kept, for good: `fbc.closetheloop.gr` to `/model/`, `vsm.closetheloop.gr` to `/vsm/`.
 
