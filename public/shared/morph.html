@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Canvas to viable system | Close the Loop Studio</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* Light only, on purpose (Panos, Nov 30 2026). Colours: the explorer's E-O-M scheme. */
+:root{
+  color-scheme:light;
+  --wall:#eef0f4; --dot:rgba(20,27,56,.10); --ink:#141b38; --ink2:#545c7a; --paper:#fbfbf8; --rule:#d5d9e3;
+  --gold:#eeba2b; --navy:#141b38; --chan:#6c7b86; --alg:#d9534f;
+  --envband:#2e7d4f; --socband:#5f9e6a; --ecoband:#8fbf86;
+  --cEnv:#3b7a4c; --fEnv:#4f9a63; --cOut:#6f9e72; --fOut:#a9d1a5; --tEnv:#d7ead9;
+  --cOp:#a8372e; --fOp:#cc4a3f; --cVal:#cc4a3f; --fVal:#f2c2bc;
+  --cMeta:#24589a; --fMeta:#2f6fbf; --tMeta:#d6e2f3; --cS5:#12345e; --fS5:#1d4f8f;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--wall);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:18px 18px;
+  color:var(--ink);font:16px/1.5 "Fira Sans",system-ui,sans-serif;font-variant-numeric:lining-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 40px}
+h1{font:800 28px/1.2 Raleway,sans-serif;margin:0 0 6px}
+.sub{color:var(--ink2);margin:0 0 18px;max-width:66ch}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;background:var(--navy);border-radius:10px;padding:3px}
+.seg button{font:500 15px "Fira Sans",sans-serif;color:#e9e6dc;background:none;border:0;padding:7px 14px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#141b38}
+.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label.loop{display:inline-flex;gap:6px;align-items:center;color:var(--ink2);font-size:15px;cursor:pointer}
+.stage{background:var(--paper);border:1px solid var(--rule);border-radius:14px;box-shadow:0 6px 24px rgba(20,27,56,.10);overflow:hidden}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:"Fira Sans",sans-serif;fill:var(--ink);pointer-events:none}
+svg text.code{font-family:"IBM Plex Mono",monospace;font-weight:600}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 28px;margin:22px 0 0}
+.legend h2{font:700 17px/1.3 Raleway,sans-serif;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.legend h2 i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.legend ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.legend li{font-size:15px;line-height:1.45;color:var(--ink2)}
+.legend b{font-weight:600;color:var(--ink)}
+.note{color:var(--ink2);font-size:14px;margin-top:22px;max-width:80ch;border-top:1px solid var(--rule);padding-top:12px}
+@media (max-width:600px){h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>From the canvas to the viable system, and back</h1>
+  <p class="sub">The same business, read through two lenses. Each canvas box slides to where its content lives in Beer's drawing, coloured as the explorer colours it: environment green, operations red, management blue.</p>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Lens">
+      <button id="bFbc" aria-pressed="true">Business Model</button>
+      <button id="bVsm" aria-pressed="false">Viable system</button>
+    </div>
+    <label class="loop"><input type="checkbox" id="loop" checked> Play on a loop</label>
+  </div>
+  <div class="stage"><svg id="s" viewBox="0 0 1626 1150" role="img" aria-label="Animation: Flourishing Business Canvas boxes moving to their places in the Viable System Model"></svg></div>
+
+  <div class="legend">
+    <section>
+      <h2><i style="background:var(--fEnv)"></i>Environment</h2>
+      <ul>
+        <li><b>Stakeholders</b> become the local environments, one for each operation, overlapping (external stakeholders only: employees and founders sit inside the system).</li>
+        <li><b>Biophysical Stocks, Ecosystem Services and Ecosystem Actors</b> become the wider environment: every actor in the ecosystem, whether the business deals with it or not. The canvas's three bands become nested environments, Ecosystem, Society and Economy, after Panagiotakopoulos, Espinosa and Walker (2016).</li>
+        <li><b>Needs</b> are not a place but what the actors require: a label on the environments, and input to System Four's model of them.</li>
+      </ul>
+    </section>
+    <section>
+      <h2><i style="background:var(--fOp)"></i>Operations and value</h2>
+      <ul>
+        <li><b>Activities</b> unfold into the operations of System One.</li>
+        <li><b>Value Co-Creations, Co-Destructions, Products / Services, Resources, Channels and Relationships</b> become the value flows between each operation and its environment, drawn as pale red ribbons as in the explorer: they are the operations' exchange, not a system of their own.</li>
+      </ul>
+    </section>
+    <section>
+      <h2><i style="background:var(--fMeta)"></i>Management</h2>
+      <ul>
+        <li><b>Governance</b> unfolds into the metasystem: Systems Three, Three-Star and Four, System Two with its local units, and the local managements MA, MB and MC.</li>
+        <li><b>Goals</b> become System Five: identity and purpose.</li>
+        <li><b>Partnerships</b> hold agreements, not partners (the partners are Stakeholders): securing resources and activities is System Three's bargain, innovating with partners is System Four's.</li>
+        <li><b>Costs and Benefits</b> are the flows summed up and judged: System Three for the economic side; the social and environmental side, which falls outside the operations, is a question for Systems Four and Five (dotted).</li>
+      </ul>
+    </section>
+  </div>
+  <p class="note">A sketch of the mapping, not a translation: one canvas box can feed several shapes, and the drawing adds parts the canvas has no box for (the future environment and the channels), shown in grey. The drawing follows the Viable System Explorer's 2D view, after Stafford Beer. Canvas boxes follow the Flourishing Business Canvas v2.1 (Antony Upward and the Flourishing Business community).</p>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('s');
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const el=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+
+/* Canvas geometry from the Business Model app ([x1,y1,x2,y2]). */
+const R=(a,b,c,d)=>[a,b,c-a,d-b];
+const BX={
+  stocks:['Biophysical Stocks',R(63,206,236,530)], services:['Ecosystem Services',R(63,530,236,814)],
+  resources:['Resources',R(283,280,487,530)], partnerships:['Partnerships',R(487,280,648,530)],
+  activities:['Activities',R(283,530,487,814)], governance:['Governance',R(487,530,648,814)],
+  cocreations:['Value Co-Creations',R(665,280,962,530)], codestructions:['Value Co-Destructions',R(665,530,962,655)],
+  products:['Products / Services',R(665,655,962,814)], relationships:['Relationships',R(979,280,1140,530)],
+  channels:['Channels',R(979,530,1140,814)], stakeholders:['Stakeholders',R(1140,280,1347,814)],
+  actors:['Actors',R(1392,206,1563,530)], needs:['Needs',R(1392,530,1563,814)],
+  costs:['Costs',R(63,840,585,997)], goals:['Goals',R(585,840,1042,997)], benefits:['Benefits',R(1042,840,1563,997)]
+};
+
+/* The viable system, laid out as the explorer's 2D view (square metasystem, System One circle,
+   tilted local managements, System Two units outside the circle). Drawn in small units, scaled by T. */
+const K=1.66, X0=420, Y0=18;
+const T=(x,y)=>[X0+K*x,Y0+K*y], TR=(x0,y0,x1,y1)=>[X0+K*x0,Y0+K*y0,K*(x1-x0),K*(y1-y0)];
+const OPY=[427,503,580], MY=[395,470,547];
+const OP={x:292,r:27}, MG={x:332,h:22}, AU={x:461,w:26,h:22};
+const SQ=34, SX=331, Y5=80, Y4=183, Y3=290, X3S=197;
+const META=TR(175,36,488,350);
+const S1C={x:310,y:495,r:136};
+const RING={eco:TR(0,10,172,662), soc:TR(10,250,162,652), econ:TR(20,345,152,642)};
+const ENV=[[72,445],[62,520],[76,595]], ERX=42, ERY=46;
+const sqR=(cx,cy,s)=>TR(cx-s/2,cy-s/2,cx+s/2,cy+s/2);
+const ellR=(cx,cy,rx,ry)=>TR(cx-rx,cy-ry,cx+rx,cy+ry);
+const triUp=(cx,cy,w,h)=>[T(cx,cy-h/2),T(cx,cy-h/2),T(cx+w/2,cy+h/2),T(cx-w/2,cy+h/2)];
+const triDn=(cx,cy,w,h)=>[T(cx-w/2,cy-h/2),T(cx+w/2,cy-h/2),T(cx,cy+h/2),T(cx,cy+h/2)];
+const dia=(cx,cy,h)=>[T(cx,cy-h),T(cx+h,cy),T(cx,cy+h),T(cx-h,cy)];
+const inflow=i=>TR(114,OPY[i]-13,256,OPY[i]-4);
+const outflow=i=>TR(122,OPY[i]+4,264,OPY[i]+13);
+
+/* Each piece: canvas box -> shape. A quad target draws as a polygon (diamonds, triangles). */
+const P=[];
+const add=(box,to,kind,lab,o={})=>P.push({box,to,kind,lab,rx:[4,4],...o});
+const ord=['A','B','C'];
+/* Environment */
+['stocks','services'].forEach(b=>add(b,RING.eco,'envEco','',{rx:[60,60],back:true}));
+add('actors',RING.soc,'envOuter','',{rx:[52,52],back:true});
+ENV.forEach(([x,y],i)=>add('stakeholders',ellR(x,y,ERX,ERY),'env',['Environment '+ord[i],'E'+ord[i]],{rx:[K*ERX,K*ERY],silentFbc:i>0}));
+add('needs',TR(50,383,120,399),'tag',['Needs'],{rx:[13,13]});
+/* Operations and value */
+OPY.forEach((y,i)=>add('activities',ellR(OP.x,y,OP.r,OP.r),'op',['Operation '+ord[i],'1'+ord[i]],{rx:[K*OP.r,K*OP.r],silentFbc:i>0}));
+OPY.forEach((y,i)=>add('resources',inflow(i),'flow','',{silentFbc:i>0}));
+OPY.forEach((y,i)=>add('products',outflow(i),'flow','',{silentFbc:i>0}));
+add('cocreations',outflow(0),'flow','');
+add('codestructions',outflow(2),'flow','');
+add('channels',outflow(1),'flowHid','');
+add('relationships',inflow(1),'flowHid','');
+/* Management */
+add('governance',META,'meta',['Metasystem'],{rx:[3,3],back:true,labAt:[...T(SX,26),'middle']});
+[[sqR(SX,Y4,SQ),'S4'],[sqR(SX,Y3,SQ),'S3']].forEach(([r,l])=>add('governance',r,'mgmt',[l],{silentFbc:true,code:true}));
+add('governance',null,'mgmt',['3*'],{quad:triDn(X3S,Y3,26,22),silentFbc:true,code:true,labDy:-6});
+add('governance',null,'mgmt',['2'],{quad:triUp(AU.x,Y3+2,AU.w,AU.h),silentFbc:true,code:true,labDy:8});
+MY.forEach((y,i)=>add('governance',null,'mgmt',['M'+ord[i]],{quad:dia(MG.x,y,MG.h),silentFbc:true,code:true}));
+MY.forEach((y,i)=>add('governance',null,'mgmt',['2'+ord[i]],{quad:triUp(AU.x,y+3,AU.w,AU.h),silentFbc:true,code:true,labDy:8}));
+add('goals',sqR(SX,Y5,SQ),'s5',['S5'],{code:true});
+add('partnerships',sqR(SX,Y4,SQ),'mgmtIn','');
+add('partnerships',sqR(SX,Y3,SQ),'mgmtIn','',{silentFbc:true});
+['costs','benefits'].forEach(b=>add(b,sqR(SX,Y3,SQ),'mgmtIn',''));
+
+/* Layers */
+const gBands=el('g',{}), gBack=el('g',{}), gGhost=el('g',{}), gMain=el('g',{}), gArrow=el('g',{}), gText=el('g',{});
+const BANDS=[[18,74,1608,1076,'--envband',RING.eco,'Ecosystem',[86,32]],[319,110,1498,1076,'--socband',RING.soc,'Society',[86,272]],[433,148,1418,1076,'--ecoband',RING.econ,'Economy',[86,367]]];
+const bands=BANDS.map(b=>{const e=el('rect',{'stroke-width':3,'data-c':b[4]},gBands);e.f=[b[0],b[1],b[2]-b[0],b[3]-b[1]];e.t=b[5];
+  const p=T(...b[7]);e.lab=el('text',{'font-size':22,'font-weight':600,'text-anchor':'middle',x:p[0],y:p[1]},gGhost);e.lab.textContent=b[6];return e});
+const frameTitles=[['Process',356,190],['Value',813,190],['People',1271,190],['Outcomes',813,1100]].map(t=>{
+  const e=el('text',{x:t[1],y:t[2],'text-anchor':'middle','font-size':30,'font-weight':600},gBands);e.textContent=t[0];return e});
+
+/* Parts the drawing has and the canvas does not: channels, the future environment, the System One circle. */
+const ghost=[];
+const pth=pts=>pts.map((p,i)=>(i?'L':'M')+T(...p).join(' ')).join(' ');
+const gh=(t,a,cls='chan')=>{const e=el(t,{fill:'none','stroke-width':2.5,...a},gGhost);e.cls=cls;ghost.push(e);return e};
+const ghText=(x,y,txt,o={})=>{const p=T(x,y);const e=el('text',{x:p[0],y:p[1],'font-size':20,'text-anchor':'middle',...o},gGhost);e.textContent=txt;e.cls='text';ghost.push(e);return e};
+/* System One circle */
+{const c=T(S1C.x,S1C.y);gh('circle',{cx:c[0],cy:c[1],r:K*S1C.r,'stroke-width':3},'s1');ghText(S1C.x,S1C.y+S1C.r+16,'System One',{'font-weight':600,'font-size':22});}
+/* Future environment */
+{const c=T(86,Y4);gh('ellipse',{cx:c[0],cy:c[1],rx:K*52,ry:K*38,'stroke-dasharray':'9 7','stroke-width':3},'fe');
+  ghText(86,Y4-3,'Future');ghText(86,Y4+12,'environment');}
+/* Channels, as in the explorer */
+gh('path',{d:pth([[SX-SQ/2,Y4],[138,Y4]])});                           // System Four to the future environment
+gh('path',{d:pth([[SX,Y4-SQ/2],[SX,Y5+SQ/2]])});                       // Four and Five
+gh('path',{d:pth([[SX+SQ/2,Y5-6],[SX+30,Y5-6],[SX+30,Y4+52],[SX+SQ/2,Y4+60]])}); // Five watches the 3-4 homeostat
+gh('path',{d:`M${T(SX,Y3-SQ/2).join(' ')} L${T(SX,Y4+SQ/2).join(' ')}`});
+gh('path',{d:`M${T(SX-4,Y3-SQ/2).join(' ')} C${T(SX-26,Y3-40).join(' ')} ${T(SX-26,Y4+40).join(' ')} ${T(SX-4,Y4+SQ/2).join(' ')}`});
+gh('path',{d:`M${T(SX+4,Y4+SQ/2).join(' ')} C${T(SX+26,Y4+40).join(' ')} ${T(SX+26,Y3-40).join(' ')} ${T(SX+4,Y3-SQ/2).join(' ')}`});
+gh('path',{d:pth([[X3S+13,Y3-3],[SX-SQ/2,Y3-3]])});                     // Three-Star and Three
+gh('path',{d:pth([[SX+SQ/2,Y3],[AU.x-13,Y3]])});                        // Three and Two
+gh('path',{d:pth([[AU.x,Y3+13],[AU.x,MY[2]]])});                        // System Two channel
+gh('path',{d:pth([[SX-6,Y3+SQ/2],[SX-6,MY[2]]])});                      // command axis
+gh('path',{d:pth([[SX+6,Y3+SQ/2],[SX+6,MY[2]]])});                      // resource bargain
+gh('path',{d:pth([[X3S,Y3+11],[X3S,OPY[2]-8]])+OPY.map(y=>' '+pth([[X3S,y-34],[OP.x-OP.r+2,y-8]])).join('')}); // Three-Star audit
+MY.forEach((y,i)=>{gh('path',{d:pth([[MG.x+MG.h,y],[AU.x-13,y+3]])});  // local management to its System Two unit
+  gh('path',{d:pth([[OP.x+19,OPY[i]-19],[MG.x-15,y+15]])});});         // operation and its management
+gh('path',{d:pth([[OP.x,OPY[0]+OP.r],[OP.x,OPY[1]-OP.r]])+' '+pth([[OP.x,OPY[1]+OP.r],[OP.x,OPY[2]-OP.r]]),'stroke-dasharray':'2 6'});
+gh('path',{d:pth([[SX+14,OPY[2]],[SX+14,Y5+SQ/2]]),'stroke-width':2},'alg');                     // algedonic
+gh('path',{d:pth([[SX-SQ/2,Y3+6],[SX-48,Y3+6],[SX-48,Y5],[SX-SQ/2,Y5]]),'stroke-dasharray':'3 6','stroke-width':2.5},'meta'); // costs and benefits up to Four and Five
+/* Flow arrowheads: into the operation on the upper ribbon, back to the environment on the lower */
+const arrows=OPY.flatMap(y=>{const a=T(256,y-8.5),b=T(122,y+8.5);
+  return [el('path',{d:`M${a[0]+14} ${a[1]} l-16 -14 v28 z`},gArrow), el('path',{d:`M${b[0]-14} ${b[1]} l16 -14 v28 z`},gArrow)]});
+
+/* Build pieces */
+P.forEach((p,i)=>{
+  const [name,r]=BX[p.box]; p.from=r; p.i=i;
+  p.e=el(p.quad?'path':'rect',{'stroke-width':2.5},p.back?gBack:gMain);
+  p.t0=el('text',{'font-size':p.box.length>11||r[2]<180?22:25,'font-weight':600,'text-anchor':'middle'},gText);
+  p.t0.textContent=p.silentFbc?'':name;
+  const L=p.lab||[];
+  p.t1=el('text',{'font-size':p.code?20:(p.kind==='op'?13:p.kind==='meta'?21:18),'font-weight':p.kind==='meta'?600:500,'text-anchor':p.labAt?p.labAt[2]:'middle'},gText);
+  if(p.code)p.t1.classList.add('code');
+  if(L.length>1){ // name with its code above, as in the explorer
+    const a=el('tspan',{x:0,dy:'-0.25em','font-family':'IBM Plex Mono, monospace','font-weight':600},p.t1);a.textContent=L[1];
+    const b=el('tspan',{x:0,dy:'1.15em'},p.t1);b.textContent=L[0];p.tsp=[a,b];
+  } else p.t1.textContent=L[0]||'';
+  const solid=['op','env','meta','mgmt','mgmtIn','s5'].includes(p.kind);
+  if(solid)p.t0.style.fill='#fff';
+  if(solid&&!p.labAt)p.t1.style.fill='#fff';
+});
+
+/* Colours per kind: [fill, line, final opacity] */
+const KIND={
+  env:['--fEnv','--cEnv',.92], envOuter:['--fOut','--cOut',.38], envEco:['--fOut','--cOut',.16],
+  op:['--fOp','--cOp',1], flow:['--fVal','--cVal',1], flowHid:['--fVal','--cVal',0],
+  meta:['--tMeta','--cMeta',.7], mgmt:['--fMeta','--cMeta',1], mgmtIn:['--fMeta','--cMeta',0],
+  s5:['--fS5','--cS5',1], tag:['--tEnv','--cEnv',1]
+};
+const Lr=(a,b,t)=>a+(b-a)*t;
+
+/* cubic-bezier(.5,0,.15,1), the Business Model morph's easing */
+function bez(x1,y1,x2,y2){const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
+  const X=t=>((ax*t+bx)*t+cx)*t,Y=t=>((ay*t+by)*t+cy)*t,DXd=t=>(3*ax*t+2*bx)*t+cx;
+  return x=>{let t=x;for(let i=0;i<8;i++){const d=DXd(t);if(Math.abs(d)<1e-6)break;t-=(X(t)-x)/d}return Y(Math.min(1,Math.max(0,t)))}}
+const ease=bez(.5,0,.15,1);
+
+let from=0, target=0, t0=0, raf=0;
+const DUR=1300, STAG=24;
+function draw(now){
+  let done=true;
+  P.forEach(p=>{
+    const raw=(now-t0-p.i*STAG)/DUR; if(raw<1)done=false;
+    const s=from+(target-from)*ease(Math.min(1,Math.max(0,raw)));   // 0 canvas, 1 viable system
+    const a=p.from,K2=KIND[p.kind];
+    let cx,cy,w,h;
+    if(p.quad){
+      const A=[[a[0],a[1]],[a[0]+a[2],a[1]],[a[0]+a[2],a[1]+a[3]],[a[0],a[1]+a[3]]];
+      const q=A.map((c,k)=>[Lr(c[0],p.quad[k][0],s),Lr(c[1],p.quad[k][1],s)]);
+      p.e.setAttribute('d','M'+q.map(c=>c.map(v=>v.toFixed(1)).join(' ')).join(' L')+' Z');
+      const xs=q.map(c=>c[0]),ys=q.map(c=>c[1]);
+      cx=(Math.min(...xs)+Math.max(...xs))/2;cy=(Math.min(...ys)+Math.max(...ys))/2;w=Math.max(...xs)-Math.min(...xs);h=Math.max(...ys)-Math.min(...ys);
+    } else {
+      const b=p.to;
+      const x=Lr(a[0],b[0],s),y=Lr(a[1],b[1],s);w=Lr(a[2],b[2],s);h=Lr(a[3],b[3],s);
+      const rx=Lr(4,p.rx[0],s),ry=Lr(4,p.rx[1],s);
+      Object.entries({x,y,width:w,height:h,rx:Math.min(rx,w/2),ry:Math.min(ry,h/2)}).forEach(([n,v])=>p.e.setAttribute(n,v.toFixed(1)));
+      cx=x+w/2;cy=y+h/2;
+    }
+    p.e.setAttribute('fill',css(K2[0]));
+    p.e.setAttribute('stroke',css(K2[1]));
+    const end=K2[2]===0?Math.max(0,1-s*1.4):Lr(1,K2[2],s);
+    p.e.setAttribute('opacity',(p.silentFbc?Lr(0,K2[2],s):end).toFixed(3));
+    const top=p.quad?cy-h/2:p.e.y.baseVal.value;
+    p.t0.setAttribute('x',cx);p.t0.setAttribute('y',top+Math.min(44,h/2+8));
+    p.t0.setAttribute('opacity',Math.max(0,1-s*2.2).toFixed(3));
+    const lx=p.labAt?p.labAt[0]:cx, ly=p.labAt?p.labAt[1]:cy+7+(p.labDy||0);
+    p.t1.setAttribute('x',lx);p.t1.setAttribute('y',ly);
+    if(p.tsp)p.tsp.forEach(t=>t.setAttribute('x',lx));
+    p.t1.setAttribute('opacity',Math.max(0,s*2.2-1.2).toFixed(3));
+  });
+  const S=from+(target-from)*ease(Math.min(1,Math.max(0,(now-t0)/DUR)));
+  bands.forEach(b=>{const c=css(b.dataset.c),f=b.f,t=b.t;
+    const x=Lr(f[0],t[0],S),y=Lr(f[1],t[1],S),w=Lr(f[2],t[2],S),h=Lr(f[3],t[3],S);
+    b.setAttribute('x',x);b.setAttribute('y',y);b.setAttribute('width',w);b.setAttribute('height',h);
+    b.setAttribute('rx',Lr(18,58,S));b.setAttribute('ry',Lr(18,58,S));
+    b.setAttribute('fill',c);b.setAttribute('fill-opacity',Lr(.08,0,S).toFixed(3));
+    b.setAttribute('stroke',c);b.setAttribute('stroke-opacity',(S*.9).toFixed(3));
+    b.lab.setAttribute('fill',c);b.lab.setAttribute('opacity',Math.max(0,S*2-1).toFixed(3))});
+  frameTitles.forEach(t=>t.setAttribute('opacity',Math.max(0,1-S*2).toFixed(3)));
+  const gs=Math.max(0,S*2-1);
+  const gcol={chan:css('--chan'),alg:css('--alg'),meta:css('--cMeta'),s1:css('--cOp'),fe:css('--cOut')};
+  ghost.forEach(g=>{
+    if(g.cls==='text'){g.setAttribute('fill',css('--ink2'));g.setAttribute('opacity',gs.toFixed(3));return}
+    g.setAttribute('stroke',gcol[g.cls]);
+    if(g.cls==='s1'){g.setAttribute('fill',css('--fOp'));g.setAttribute('fill-opacity','.07')}
+    if(g.cls==='fe'){g.setAttribute('fill',css('--fOut'));g.setAttribute('fill-opacity','.25')}
+    g.setAttribute('opacity',(gs*(g.cls==='chan'?.8:g.cls==='alg'?.6:.9)).toFixed(3))});
+  arrows.forEach(a=>{a.setAttribute('fill',css('--cVal'));a.setAttribute('opacity',gs.toFixed(3))});
+  if(!done) raf=requestAnimationFrame(draw); else { from=target; raf=0; }
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(v){
+  const now=performance.now();
+  if(raf){cancelAnimationFrame(raf);raf=0}
+  from=target===v?v:target; target=v; t0=reduce?now-DUR*4:now;
+  document.getElementById('bFbc').setAttribute('aria-pressed',v===0);
+  document.getElementById('bVsm').setAttribute('aria-pressed',v===1);
+  raf=requestAnimationFrame(draw);
+}
+let timer=0;
+function schedule(){clearTimeout(timer);if(document.getElementById('loop').checked)timer=setTimeout(()=>{go(target?0:1);schedule()},target?4600:3200)}
+document.getElementById('bFbc').onclick=()=>{go(0);schedule()};
+document.getElementById('bVsm').onclick=()=>{go(1);schedule()};
+document.getElementById('loop').onchange=schedule;
+if(reduce)document.getElementById('loop').checked=false;
+const start=location.hash==='#vsm'?1:0;
+from=start;target=start;t0=performance.now()-DUR*4;
+document.getElementById('bFbc').setAttribute('aria-pressed',start===0);document.getElementById('bVsm').setAttribute('aria-pressed',start===1);
+requestAnimationFrame(draw);schedule();
+</script>
+</body>
+</html>
+
+</body></html>

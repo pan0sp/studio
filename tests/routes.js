@@ -54,6 +54,7 @@ const MODEL = { async fetch(req) {
   ok((await raw('/model'))[1] === base + '/model/', '/model redirects to /model/');
   ok((await raw('/vsm?x=1'))[1] === base + '/vsm/?x=1', 'the redirect keeps the query');
   ok((await raw('/vsm/index.html'))[1] === '/vsm/', 'a redirect from vsm stays under /vsm');
+  ok((await raw('/shared/morph.html'))[0] === 200, 'the canvas to VSM morph is a shared page');
   ok((await raw('/model/purpose'))[0] === 200, '/model/purpose reaches Business Model with its path');
   ok((await worker.fetch(new Request(base + '/vsm/'), { ASSETS }) ).status === 503, 'a tool without its binding answers 503');
 
